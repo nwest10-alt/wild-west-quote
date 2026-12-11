@@ -89,7 +89,7 @@
     if (first) { first.setAttribute('aria-describedby', help.id); say(MSG[first.name] || 'Fill in the marked box.', true); first.focus(); return; }
     btn.disabled = true; btn.setAttribute('aria-busy', 'true'); say('Sending...');
     try {
-      const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(20000) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
       form.reset(); say('Sent. We will call or text you back.');
