@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free quote | Wild West Construction LLC</title>
+<meta name="description" content="Tell Wild West Construction what needs doing and get a free quote. Floors, kitchens, baths, paint, drywall, trim and repairs in Richland, Ashland, Knox, Morrow, Delaware and Franklin counties.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&family=Red+Hat+Text:wght@400;500&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the form</a>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="wordmark" href="./"><img src="logo-mark.png" width="86" height="96" alt="Wild West Construction"> <span class="wordmark__text">Wild West Construction</span></a>
+    <a class="btn" href="tel:+14194055617"><span class="bar__verb">Call or text</span> <span class="num">(419) 405-5617</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <canvas class="contours" data-map="plain" aria-hidden="true"></canvas>
+    <div class="container hero__in">
+      <div class="hero__words">
+        <h1 id="hero-h">What needs doing at your place?</h1>
+        <p class="lead">Tell us the job. We call back with a free quote.</p>
+      </div>
+
+      <form class="entry" id="quote" action="https://formsubmit.co/wildwestconstruction1@gmail.com" method="POST" novalidate>
+        <div class="entry__head">
+          <img src="logo.png" width="213" height="240" alt="Wild West Construction logo">
+          <div>
+            <p class="entry__title">Quote request</p>
+            <p class="entry__sub">Free, no obligation</p>
+          </div>
+        </div>
+        <div class="entry__cells notebook">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="num" required>
+          </div>
+          <div class="field">
+            <label for="f-town">Town or ZIP</label>
+            <input id="f-town" name="town" autocomplete="address-level2" required>
+          </div>
+          <div class="field">
+            <label for="f-job">Kind of job</label>
+            <select id="f-job" name="job" required>
+              <option value="" selected disabled>Pick one</option>
+              <option>LVP flooring</option>
+              <option>Kitchen or bath</option>
+              <option>Painting</option>
+              <option>Drywall</option>
+              <option>Trim</option>
+              <option>Damage repair (water, fire, storm)</option>
+              <option>Repairs and small jobs</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="f-details">What needs doing</label>
+            <textarea id="f-details" name="details" rows="3"></textarea>
+          </div>
+          <input type="text" name="_honey" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="Quote request from the website">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://nwest10-alt.github.io/wild-west-quote/thanks.html">
+        </div>
+        <div class="entry__foot">
+          <button class="btn btn--primary" type="submit">Send my request</button>
+          <p class="entry__help" id="quote-help" aria-live="polite"></p>
+          <p class="entry__note">Have photos? Text them to <a href="sms:+14194055617" class="num">(419) 405-5617</a> after you send this.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="where" aria-labelledby="where-h">
+    <div class="container where__in">
+      <div class="where__words">
+        <h2 id="where-h">Where we work</h2>
+        <p>Six counties in north-central Ohio. Just outside them? Ask anyway.</p>
+        <ul class="ruled towns">
+          <li><b>Richland</b> Mansfield, Lexington, Ontario, Shelby, Bellville</li>
+          <li><b>Ashland</b> Ashland, Loudonville</li>
+          <li><b>Knox</b> Mount Vernon, Fredericktown</li>
+          <li><b>Morrow</b> Mount Gilead, Cardington</li>
+          <li><b>Delaware</b> Delaware, Sunbury</li>
+          <li><b>Franklin</b> Columbus and around</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <canvas class="contours" data-map="counties" role="img" aria-label="A survey-style sketch of the six counties we work in, not to scale"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="what" aria-labelledby="what-h">
+    <div class="container what__in">
+      <h2 id="what-h">What we do</h2>
+      <ul class="ruled jobs">
+        <li><b>LVP flooring</b> Luxury vinyl plank, any room.</li>
+        <li><b>Kitchens and baths</b> A new vanity up to a full remodel.</li>
+        <li><b>Painting</b> Walls, ceilings, trim and doors.</li>
+        <li><b>Drywall</b> Patches, new walls, finishing.</li>
+        <li><b>Trim</b> Baseboard, casing, crown.</li>
+        <li><b>Damage repair</b> Putting rooms back after water, fire or storms.</li>
+        <li><b>Repairs and small jobs</b> The fix-it list.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="next-h">
+    <div class="container next__in">
+      <div class="next__head">
+        <h2 id="next-h">After you send it</h2>
+        <a class="btn btn--quiet" href="#quote">Back to the form</a>
+      </div>
+      <ol class="ruled steps">
+        <li>We call or text you back.</li>
+        <li>We look at the job, at your place or from your photos.</li>
+        <li>You get a written quote. It costs nothing.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="container colophon__in">
+    <p class="wordmark">Wild West Construction LLC</p>
+    <p><a href="tel:+14194055617" class="num">(419) 405-5617</a><br><a href="mailto:wildwestconstruction1@gmail.com">wildwestconstruction1@gmail.com</a></p>
+    <p>Richland, Ashland, Knox, Morrow, Delaware and Franklin counties, Ohio.</p>
+  </div>
+</footer>
+
+<script src="page.js" defer></script>
+</body>
+</html>
