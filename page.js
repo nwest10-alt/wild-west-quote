@@ -78,26 +78,22 @@
   const say = (msg, bad) => { help.textContent = msg; help.classList.toggle('is-error', !!bad); };
   const MSG = { name: 'Add your name.', phone: 'Add a phone number we can call or text.', town: 'Add your town or ZIP.', job: 'Pick the kind of job.' };
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
+  // A plain form post, not fetch: FormSubmit can take longer than a page should wait to answer, and the
+  // browser's own loading bar then lands on thanks.html (the _next field) once the email is sent.
+  let sending = false;
+  form.addEventListener('submit', (e) => {
+    if (sending) { e.preventDefault(); return; }
     let first = null;
     form.querySelectorAll('[required]').forEach((f) => {
       const ok = f.value.trim() !== '' && (f.name !== 'phone' || f.value.replace(/\D/g, '').length >= 10);
       f.setAttribute('aria-invalid', ok ? 'false' : 'true');
       if (!ok && !first) first = f;
     });
-    if (first) { first.setAttribute('aria-describedby', help.id); say(MSG[first.name] || 'Fill in the marked box.', true); first.focus(); return; }
-    btn.disabled = true; btn.setAttribute('aria-busy', 'true'); say('Sending...');
-    try {
-      const r = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(20000) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
-      form.reset(); say('Sent. We will call or text you back.');
-      btn.textContent = 'Sent';
-    } catch {
-      say('That did not go through. Call or text (419) 405-5617 instead.', true);
-      btn.disabled = false;
-    } finally { btn.removeAttribute('aria-busy'); }
+    if (first) { e.preventDefault(); first.setAttribute('aria-describedby', help.id); say(MSG[first.name] || 'Fill in the marked box.', true); first.focus(); return; }
+    sending = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending...';
+    say('Sending. This can take up to a minute, so please keep this page open.');
   });
+  // Coming back with the Back button must not leave the form stuck on "Sending".
+  addEventListener('pageshow', () => { sending = false; btn.removeAttribute('aria-busy'); btn.textContent = 'Send my request'; say(''); });
   form.addEventListener('input', (e) => { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.value.trim()) e.target.setAttribute('aria-invalid', 'false'); });
 })();
